@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shindy Fioerla | Bento Portfolio</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: {
+                        card: '#161618',
+                        cardHover: '#1C1C1F',
+                        inputBg: '#212124',
+                        accent: {
+                            purple: '#A855F7',
+                            light: '#C084FC',
+                            dark: '#6B21A8'
+                        }
+                    },
+                    boxShadow: {
+                        'glow-purple': '0 0 20px rgba(168, 85, 247, 0.4)',
+                        'glow-purple-lg': '0 0 30px rgba(168, 85, 247, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Base Transitions */
+        body {
+            background-color: #F9FAFB;
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .dark body {
+            background-color: #0E0E10;
+            color: #FFFFFF;
+        }
+
+        /* Custom Scrollbar - Hidden for clean bento look */
+        ::-webkit-scrollbar { width: 0px; background: transparent; } 
+
+        /* Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(to right, #A855F7, #C084FC);
+            z-index: 100;
+            transition: width 0.1s ease-out;
+            border-radius: 0 2px 2px 0;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+        }
+
+        /* Ambient Animated Orbs */
+        .ambient-orb {
+            animation: orbFloat 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+            filter: blur(120px);
+            opacity: 0.5;
+        }
+        .dark .ambient-orb { opacity: 0.15; }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, -50px) scale(1.1); }
+            100% { transform: translate(-30px, 40px) scale(0.9); }
+        }
+
+        /* Premium Bento Card Hover Physics */
+        .bento-card {
+            background-color: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .dark .bento-card {
+            background-color: #161618;
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .bento-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1), 0 0 20px rgba(168, 85, 247, 0.1);
+            border-color: rgba(168, 85, 247, 0.4);
+            z-index: 20;
+        }
+        .dark .bento-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5), 0 0 20px rgba(168, 85, 247, 0.15);
+        }
+
+        /* Ultra Slow Zoom for Hero Image */
+        .ultra-slow-zoom {
+            animation: ultraSlowZoom 25s infinite alternate ease-in-out;
+        }
+        @keyframes ultraSlowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.12); }
+        }
+
+        /* Stagger Reveal with Blur */
+        .fade-in-up {
+            animation: fadeInUpBlur 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+        @keyframes fadeInUpBlur {
+            0% { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        /* Chat Bubbles */
+        .chat-bubble-left {
+            background-color: #F3F4F6;
+            border-radius: 1rem 1rem 1rem 0.25rem;
+            transition: background-color 0.4s ease;
+        }
+        .dark .chat-bubble-left { background-color: #212124; }
+        
+        .chat-bubble-right {
+            background-color: #A855F7;
+            border-radius: 1rem 1rem 0.25rem 1rem;
+            box-shadow: 0 4px 14px rgba(168, 85, 247, 0.3);
+        }
+
+        /* Form Input Premium Focus */
+        .premium-input {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .premium-input:focus {
+            outline: none;
+            border-color: #A855F7;
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
+            background-color: #FFFFFF;
+        }
+        .dark .premium-input:focus { background-color: #1A1A1C; }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 lg:p-12 pb-20 relative">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" style="width: 0%;"></div>
+
+    <!-- Animated Ambient Background Orbs -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[10%] left-[15%] w-[40vw] h-[40vw] rounded-full bg-accent-purple ambient-orb mix-blend-multiply dark:mix-blend-screen"></div>
+        <div class="absolute bottom-[10%] right-[15%] w-[35vw] h-[35vw] rounded-full bg-blue-500 ambient-orb mix-blend-multiply dark:mix-blend-screen" style="animation-delay: -5s; animation-duration: 25s;"></div>
+    </div>
+
+    <!-- Top Theme Toggle -->
+    <div class="flex justify-center mb-10 fade-in-up relative z-10">
+        <div onclick="toggleTheme()" class="bg-gray-200 dark:bg-[#1C1C1F] p-1 rounded-full flex items-center cursor-pointer border border-black/5 dark:border-white/10 w-16 relative transition-colors duration-500 group">
+            <div id="theme-toggle-ball" class="w-6 h-6 bg-[#A855F7] rounded-full flex items-center justify-center absolute left-1 shadow-md transition-transform duration-500 cubic-bezier(0.16, 1, 0.3, 1) group-hover:shadow-glow-purple">
+                <i id="theme-toggle-icon" class="ph-fill ph-moon text-white text-xs transition-colors duration-300"></i>
+            </div>
+            <div class="w-full flex justify-end pr-2 text-gray-500 pointer-events-none"></div>
+        </div>
+    </div>
+
+    <!-- MAIN BENTO GRID CONTAINER -->
+    <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 items-start relative z-10">
+
+        <!-- ========================================== -->
+        <!-- COLUMN 1 (LEFT)                            -->
+        <!-- Menggunakan 'contents' pada mobile untuk membebaskan kartu agar bisa diurutkan secara global -->
+        <!-- ========================================== -->
+        <div class="contents lg:flex lg:flex-col lg:gap-6 w-full">
+            
+            <!-- Card 1: Recently Uploaded Video (Order 4 on Mobile) -->
+            <div class="bento-card p-5 fade-in-up order-4 lg:order-none" style="animation-delay: 0.1s;">
+                <p class="text-xs text-blue-500 dark:text-blue-400 font-semibold mb-1">YouTube</p>
+                <h2 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">Recently Uploaded</h2>
+                
+                <div class="relative rounded-2xl overflow-hidden aspect-video mb-4 cursor-pointer group">
+                    <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transform transition-transform duration-700 cubic-bezier(0.16, 1, 0.3, 1) group-hover:scale-105" alt="Video Thumbnail">
+                    <div class="absolute inset-0 bg-black/20 dark:bg-black/30 flex items-center justify-center transition-colors duration-500 group-hover:bg-black/40">
+                        <div class="w-12 h-12 bg-white/40 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/50 group-hover:bg-white group-hover:text-black group-hover:scale-110 transition-all duration-500 shadow-lg">
+                            <i class="ph-fill ph-play text-xl translate-x-0.5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="font-bold text-sm mb-4 leading-tight text-gray-900 dark:text-white">My Ultimate Luxury Travel Routine for 2026</p>
+                
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" class="w-8 h-8 rounded-full object-cover" alt="Profile">
+                        <div>
+                            <p class="text-xs font-bold flex items-center gap-1 text-gray-900 dark:text-white">Shindy Fioerla <i class="ph-fill ph-check-circle text-gray-400"></i></p>
+                            <p class="text-[10px] text-gray-500 dark:text-gray-400">850K subscribers</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="bg-gray-100 dark:bg-[#2A2A2C] hover:bg-gray-200 dark:hover:bg-[#353538] text-gray-800 dark:text-white text-xs font-semibold px-3 py-1.5 rounded-full transition-colors duration-300">Join</button>
+                        <button class="bg-gray-900 text-white dark:bg-white dark:text-black hover:opacity-80 text-xs font-semibold px-4 py-1.5 rounded-full transition-opacity duration-300">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Viewer Data (Order 5 on Mobile) -->
+            <div class="bento-card p-6 fade-in-up order-5 lg:order-none" style="animation-delay: 0.2s;">
+                <p class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-1">Last 60 days</p>
+                <h2 class="text-2xl font-bold mb-3 text-gray-900 dark:text-white">Viewer Data for <span class="text-blue-500 dark:text-blue-400">Brands</span></h2>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">Interested in promoting a product? Below you'll find up-to-date analytics for my social channels.</p>
+                
+                <div class="flex flex-wrap gap-2">
+                    <button class="bg-gray-100 dark:bg-inputBg hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-medium px-4 py-2 rounded-full flex items-center gap-2 transition-all duration-300 hover:-translate-y-0.5 text-gray-700 dark:text-gray-300"><i class="ph ph-trend-up"></i> Analytics</button>
+                    <button class="bg-gray-100 dark:bg-inputBg hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-medium px-4 py-2 rounded-full flex items-center gap-2 transition-all duration-300 hover:-translate-y-0.5 text-gray-700 dark:text-gray-300"><i class="ph ph-users"></i> Audience</button>
+                    <button class="bg-gray-100 dark:bg-inputBg hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-medium px-4 py-2 rounded-full flex items-center gap-2 transition-all duration-300 hover:-translate-y-0.5 text-gray-700 dark:text-gray-300"><i class="ph ph-heart"></i> Interests</button>
+                </div>
+            </div>
+
+            <!-- Card 3: Brand Partnerships (Order 6 on Mobile) - INTERACTIVE ACCORDION -->
+            <div class="bento-card p-6 flex flex-col relative overflow-hidden fade-in-up group order-6 lg:order-none" style="animation-delay: 0.3s;">
+                <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-teal-900/5 dark:from-teal-900/20 to-transparent pointer-events-none transition-opacity duration-500"></div>
+                
+                <p class="text-xs text-blue-500 dark:text-blue-400 font-medium mb-1 relative z-10">Previous Work</p>
+                <h2 class="text-2xl font-bold mb-3 text-gray-900 dark:text-white relative z-10">Brand Partnerships</h2>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-8 leading-relaxed relative z-10">We regularly collaborate with global brands for our highly engaged audiences. Below you will find past partnerships, product reviews, and TV features.</p>
+                
+                <div class="relative mt-auto w-full z-10">
+                    <!-- The Stack Visual (Hidden when expanded) -->
+                    <div id="partnership-stack" class="absolute bottom-full left-0 right-0 flex flex-col items-center pointer-events-none transition-all duration-500 ease-in-out transform translate-y-3 z-0">
+                        <div class="w-[85%] h-5 bg-gray-200 dark:bg-gray-800 rounded-t-2xl opacity-50"></div>
+                        <div class="w-[92%] h-5 bg-gray-300 dark:bg-[#2A2A2D] rounded-t-2xl -mt-3 opacity-80 shadow-sm"></div>
+                    </div>
+
+                    <!-- Main Button -->
+                    <div onclick="togglePartnerships()" id="partnership-main-btn" class="bg-white dark:bg-inputBg border border-gray-200 dark:border-white/5 p-4 rounded-2xl flex items-center justify-between cursor-pointer hover:border-brand-purple/50 dark:hover:border-brand-purple/50 transition-all duration-300 relative z-20 shadow-[0_10px_20px_-10px_rgba(0,0,0,0.1)]">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-teal-500/10 dark:bg-teal-500/20 rounded-xl flex items-center justify-center border border-teal-500/30 text-teal-600 dark:text-teal-400"><i class="ph-bold ph-seal-check text-xl"></i></div>
+                            <div>
+                                <p class="text-sm font-bold text-gray-900 dark:text-gray-200">Past Partnerships</p>
+                                <p class="text-xs text-gray-500">Video Archive</p>
+                            </div>
+                        </div>
+                        <i id="partnership-caret" class="ph-bold ph-caret-right text-gray-500 transition-transform duration-300 text-lg"></i>
+                    </div>
+
+                    <!-- Dropdown List (Hidden initially) -->
+                    <div id="partnership-list" class="hidden flex-col gap-2 mt-2 opacity-0 -translate-y-4 transition-all duration-500 ease-in-out">
+                        <!-- Trans7 -->
+                        <a href="#" class="bg-white dark:bg-inputBg border border-gray-200 dark:border-white/5 p-4 rounded-2xl flex items-center justify-between hover:border-brand-purple/50 transition-all duration-300 group/item shadow-sm">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center text-white shadow-inner"><i class="ph-fill ph-television-simple text-xl"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold text-gray-900 dark:text-gray-200">TRANS7 Coverage</p>
+                                    <p class="text-xs text-gray-500">Mar 2026 — 4.2M viewers</p>
+                                </div>
+                            </div>
+                            <i class="ph-bold ph-arrow-up-right text-gray-400 group-hover/item:text-brand-purple transition-colors text-lg"></i>
+                        </a>
+                        <!-- Nike -->
+                        <a href="#" class="bg-white dark:bg-inputBg border border-gray-200 dark:border-white/5 p-4 rounded-2xl flex items-center justify-between hover:border-brand-purple/50 transition-all duration-300 group/item shadow-sm">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-white border border-gray-100 dark:border-transparent rounded-xl flex items-center justify-center shadow-inner"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" class="w-6 h-6 object-contain" alt="Nike"></div>
+                                <div>
+                                    <p class="text-sm font-bold text-gray-900 dark:text-gray-200">Nike Sportswear Review</p>
+                                    <p class="text-xs text-gray-500">Jan 2026 — 1.5M views</p>
+                                </div>
+                            </div>
+                            <i class="ph-bold ph-arrow-up-right text-gray-400 group-hover/item:text-brand-purple transition-colors text-lg"></i>
+                        </a>
+                        <!-- Sephora -->
+                        <a href="#" class="bg-white dark:bg-inputBg border border-gray-200 dark:border-white/5 p-4 rounded-2xl flex items-center justify-between hover:border-brand-purple/50 transition-all duration-300 group/item shadow-sm">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-black rounded-xl flex items-center justify-center shadow-inner"><span class="font-serif text-white font-bold tracking-widest text-xs">SE</span></div>
+                                <div>
+                                    <p class="text-sm font-bold text-gray-900 dark:text-gray-200">Sephora Beauty Look</p>
+                                    <p class="text-xs text-gray-500">Nov 2025 — 2.1M views</p>
+                                </div>
+                            </div>
+                            <i class="ph-bold ph-arrow-up-right text-gray-400 group-hover/item:text-brand-purple transition-colors text-lg"></i>
+                        </a>
+                        <!-- Samsung -->
+                        <a href="#" class="bg-white dark:bg-inputBg border border-gray-200 dark:border-white/5 p-4 rounded-2xl flex items-center justify-between hover:border-brand-purple/50 transition-all duration-300 group/item shadow-sm">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-white border border-gray-100 dark:border-transparent rounded-xl flex items-center justify-center shadow-inner"><img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg" class="w-6 h-6 object-contain" alt="Samsung"></div>
+                                <div>
+                                    <p class="text-sm font-bold text-gray-900 dark:text-gray-200">Samsung Mobile Launch</p>
+                                    <p class="text-xs text-gray-500">Aug 2025 — 3.4M views</p>
+                                </div>
+                            </div>
+                            <i class="ph-bold ph-arrow-up-right text-gray-400 group-hover/item:text-brand-purple transition-colors text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Clear Portfolio / Lookbook (Order 7 on Mobile) -->
+            <div class="bento-card p-6 fade-in-up order-7 lg:order-none" style="animation-delay: 0.4s;">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="font-bold text-lg text-gray-900 dark:text-white">Featured Work</h3>
+                    <span class="bg-purple-500/10 dark:bg-purple-500/20 text-brand-purple text-[10px] font-bold px-3 py-1 rounded-full border border-purple-500/20">Portfolio</span>
+                </div>
+                
+                <a href="https://instagram.com/shindyfioerla" target="_blank" rel="noopener noreferrer" class="flex gap-5 h-48 group cursor-pointer block">
+                    <!-- Left: Aesthetic Grid Preview -->
+                    <div class="w-1/2 grid grid-cols-2 gap-2 h-full transform transition-transform duration-500 group-hover:scale-[1.02]">
+                        <div class="rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-800 shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&q=80" class="w-full h-full object-cover">
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-800 shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1616423640778-28d1b53229bd?w=200&q=80" class="w-full h-full object-cover">
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-800 shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&q=80" class="w-full h-full object-cover">
+                        </div>
+                        <!-- View More Indicator -->
+                        <div class="rounded-xl overflow-hidden bg-gray-900 dark:bg-black flex items-center justify-center relative shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=200&q=80" class="w-full h-full object-cover opacity-40">
+                            <span class="absolute font-bold text-white text-lg drop-shadow-md">+12</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Clear Context & Action -->
+                    <div class="w-1/2 flex flex-col justify-center py-2">
+                        <p class="text-[10px] text-brand-purple font-bold tracking-widest mb-1.5">LOOKBOOK</p>
+                        <h4 class="text-base font-bold text-gray-900 dark:text-white mb-2 leading-tight">Aesthetic Visuals & Campaigns</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mb-auto line-clamp-3 leading-relaxed">
+                            A curated gallery of my best fashion shoots, beauty lookbooks, and high-end lifestyle photography.
+                        </p>
+                        
+                        <div class="flex items-center gap-2 text-xs font-bold text-[#E1306C] dark:text-[#F56040] group-hover:text-[#C13584] dark:group-hover:text-[#E1306C] transition-colors mt-2">
+                            View on Instagram <i class="ph-bold ph-arrow-right transform transition-transform duration-300 group-hover:translate-x-1.5"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- COLUMN 2 (CENTER)                          -->
+        <!-- ========================================== -->
+        <div class="contents lg:flex lg:flex-col lg:gap-6 w-full">
+            
+            <!-- Card 5: Main Hero Profile (Order 1 on Mobile) -->
+            <div class="bento-card relative aspect-[4/5] overflow-hidden fade-in-up group order-1 lg:order-none" style="animation-delay: 0.15s;">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover ultra-slow-zoom" alt="Shindy Fioerla">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                
+                <div class="absolute bottom-0 left-0 right-0 p-8 text-center transform transition-transform duration-700 ease-out group-hover:-translate-y-2">
+                    <h1 class="text-3xl font-extrabold mb-1 drop-shadow-lg text-white">Shindy Fioerla</h1>
+                    <p class="text-sm text-gray-300 font-medium tracking-wide">Premium Creator & Influencer</p>
+                </div>
+            </div>
+
+            <!-- Card 6: Social Media Grid (Order 2 on Mobile) -->
+            <div class="grid grid-cols-2 gap-3 fade-in-up order-2 lg:order-none" style="animation-delay: 0.25s;">
+                <!-- YouTube -->
+                <a href="#" class="bento-card p-4 hover:bg-gray-50 dark:hover:bg-cardHover cursor-pointer flex flex-col gap-4 group">
+                    <div class="flex items-center gap-2 transform transition-transform duration-300 group-hover:scale-110 origin-left">
+                        <i class="ph-fill ph-youtube-logo text-gray-500 dark:text-gray-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm text-gray-900 dark:text-white">Youtube</p>
+                        <p class="text-[10px] text-gray-500">/shindyfioerla</p>
+                    </div>
+                    <div class="bg-gray-900 text-white dark:bg-white dark:text-black text-[10px] font-bold py-2 px-3 rounded-full flex justify-between items-center mt-2 shadow-sm">
+                        <span>850K</span>
+                        <span class="flex items-center gap-1">Subscribe <i class="ph ph-arrow-up-right group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"></i></span>
+                    </div>
+                </a>
+                
+                <!-- Instagram -->
+                <a href="#" class="bento-card p-4 hover:bg-gray-50 dark:hover:bg-cardHover cursor-pointer flex flex-col gap-4 group">
+                    <div class="flex items-center gap-2 transform transition-transform duration-300 group-hover:scale-110 origin-left">
+                        <i class="ph-fill ph-instagram-logo text-gray-500 dark:text-gray-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm text-gray-900 dark:text-white">Instagram</p>
+                        <p class="text-[10px] text-gray-500">@shindyfioerla</p>
+                    </div>
+                    <div class="bg-gray-100 dark:bg-inputBg text-gray-900 dark:text-white border border-black/5 dark:border-white/10 text-[10px] font-bold py-2 px-3 rounded-full flex justify-between items-center mt-2 transition-colors duration-300 group-hover:border-gray-300 dark:group-hover:border-gray-500">
+                        <span>1.2M</span>
+                        <span class="flex items-center gap-1">Follow <i class="ph ph-arrow-up-right text-gray-500 dark:text-gray-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"></i></span>
+                    </div>
+                </a>
+
+                <!-- TikTok -->
+                <a href="#" class="bento-card p-4 hover:bg-gray-50 dark:hover:bg-cardHover cursor-pointer flex flex-col gap-4 group">
+                    <div class="flex items-center gap-2 transform transition-transform duration-300 group-hover:scale-110 origin-left">
+                        <i class="ph-fill ph-tiktok-logo text-[#A855F7] text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm text-gray-900 dark:text-white">Tiktok</p>
+                        <p class="text-[10px] text-gray-500">@shindy.fio</p>
+                    </div>
+                    <div class="bg-[#A855F7] text-white text-[10px] font-bold py-2 px-3 rounded-full flex justify-between items-center mt-2 shadow-sm group-hover:shadow-glow-purple transition-shadow duration-300">
+                        <span>3.8M</span>
+                        <span class="flex items-center gap-1">Follow <i class="ph ph-arrow-up-right text-white/70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"></i></span>
+                    </div>
+                </a>
+
+                <!-- Threads -->
+                <a href="#" class="bento-card p-4 hover:bg-gray-50 dark:hover:bg-cardHover cursor-pointer flex flex-col gap-4 group">
+                    <div class="flex items-center gap-2 transform transition-transform duration-300 group-hover:scale-110 origin-left">
+                        <i class="ph-fill ph-at text-blue-500 dark:text-blue-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm text-gray-900 dark:text-white">Threads</p>
+                        <p class="text-[10px] text-gray-500">/shindyfioerla</p>
+                    </div>
+                    <div class="bg-blue-500 text-white text-[10px] font-bold py-2 px-3 rounded-full flex justify-between items-center mt-2 shadow-sm group-hover:shadow-[0_0_15px_rgba(59,130,246,0.4)] transition-shadow duration-300">
+                        <span>125K</span>
+                        <span class="flex items-center gap-1">Follow <i class="ph ph-arrow-up-right text-white/70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"></i></span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Card 7: FAQ (Order 10 on Mobile) -->
+            <div class="bento-card fade-in-up flex flex-col order-10 lg:order-none" style="animation-delay: 0.35s;">
+                <div class="bg-[#A855F7] p-6 pb-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+                    <p class="text-xs font-semibold mb-1 text-white/80 relative z-10">Help center</p>
+                    <h2 class="text-2xl font-bold mb-2 text-white relative z-10">Frequently<br>Asked Questions</h2>
+                    <p class="text-xs text-white/90 relative z-10">Find answers to your questions or contact me using the form.</p>
+                </div>
+                
+                <div class="p-6 bg-white dark:bg-[#161618] -mt-4 rounded-t-2xl relative flex flex-col gap-4">
+                    <p class="text-center text-[10px] text-gray-400 dark:text-gray-500 mt-2">From brand, 9:41 AM</p>
+                    
+                    <div class="flex gap-2 items-start">
+                        <div class="w-5 h-5 rounded-full bg-yellow-400 flex justify-center items-center text-[10px] mt-1 shrink-0 shadow-sm">⭐</div>
+                        <div class="chat-bubble-left py-2.5 px-4 text-sm text-gray-800 dark:text-gray-200">
+                            What camera do you film your content with?
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end transform transition-transform duration-500 hover:-translate-x-1 cursor-default">
+                        <div class="chat-bubble-right py-2.5 px-4 text-sm text-white max-w-[85%]">
+                            I currently shoot on a Sony FX3 with a 24-70mm GM II lens! 🎥
+                        </div>
+                    </div>
+
+                    <!-- Interactive FAQ 1 -->
+                    <div>
+                        <div class="flex gap-2 items-start ml-7 group" onclick="toggleFAQ(this)">
+                            <div class="chat-bubble-left py-2.5 px-4 text-sm text-gray-600 dark:text-gray-400 flex items-center justify-between gap-4 w-full cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors duration-300">
+                                <span>Do you accept PR packages?</span>
+                                <i class="ph ph-caret-circle-down text-gray-400 dark:text-gray-600 transition-transform duration-300 faq-icon group-hover:translate-y-0.5"></i>
+                            </div>
+                        </div>
+                        <div class="faq-answer hidden mt-4 flex justify-end transform transition-all duration-300 opacity-0 -translate-y-2">
+                            <div class="chat-bubble-right py-2.5 px-4 text-sm text-white max-w-[85%]">
+                                Yes, absolutely! Please reach out via the contact form to get my current shipping details. 🎁
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive FAQ 2 -->
+                    <div>
+                        <div class="flex gap-2 items-start ml-7 group" onclick="toggleFAQ(this)">
+                            <div class="chat-bubble-left py-2.5 px-4 text-sm text-gray-600 dark:text-gray-400 flex items-center justify-between gap-4 w-full cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors duration-300">
+                                <span>What are your rates for reels?</span>
+                                <i class="ph ph-caret-circle-down text-gray-400 dark:text-gray-600 transition-transform duration-300 faq-icon group-hover:translate-y-0.5"></i>
+                            </div>
+                        </div>
+                        <div class="faq-answer hidden mt-4 flex justify-end transform transition-all duration-300 opacity-0 -translate-y-2">
+                            <div class="chat-bubble-right py-2.5 px-4 text-sm text-white max-w-[85%]">
+                                My rates vary depending on the scope of work and usage rights. Feel free to download my media kit or send a proposal! 💼
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8: Footer Small (Order 11 on Mobile) -->
+            <div class="bento-card p-6 flex flex-col gap-4 fade-in-up order-11 lg:order-none" style="animation-delay: 0.45s;">
+                <div class="text-3xl animate-bounce" style="animation-duration: 2s; transform-origin: bottom center;">👋</div>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Thanks for visiting!</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Don't forget to follow me on Instagram and TikTok. Let's create something amazing together.</p>
+                <div class="mt-4 pt-4 border-t border-black/5 dark:border-white/10 text-xs text-gray-500 flex justify-between items-center">
+                    <span>&copy; Shindy Fioerla • 2026</span>
+                    <a href="#" class="hover:text-gray-900 dark:hover:text-white transition-colors underline decoration-gray-300 dark:decoration-gray-600 underline-offset-4">Privacy policy</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- COLUMN 3 (RIGHT)                           -->
+        <!-- ========================================== -->
+        <div class="contents lg:flex lg:flex-col lg:gap-6 w-full">
+            
+            <!-- Card 9: Community Chat (Order 3 on Mobile) -->
+            <div class="bento-card p-6 bg-gradient-to-br from-purple-50 to-white dark:from-[#29173D] dark:via-[#1A112A] dark:to-[#120C1A] border-purple-100 dark:border-[#3E215D] text-center fade-in-up relative overflow-hidden group order-3 lg:order-none" style="animation-delay: 0.2s;">
+                <div class="absolute inset-0 flex justify-center items-center pointer-events-none opacity-20 transition-transform duration-1000 group-hover:scale-110">
+                    <div class="w-64 h-64 border border-brand-purple dark:border-white/20 rounded-full absolute"></div>
+                    <div class="w-48 h-48 border border-brand-purple dark:border-white/30 rounded-full absolute"></div>
+                    <div class="w-32 h-32 border border-brand-purple dark:border-white/40 rounded-full absolute"></div>
+                </div>
+
+                <div class="w-16 h-16 mx-auto bg-white rounded-2xl flex items-center justify-center mb-6 shadow-glow-purple relative z-10 transition-transform duration-500 group-hover:scale-110 group-hover:-translate-y-1">
+                    <i class="ph-fill ph-broadcast text-[#A855F7] text-3xl"></i>
+                </div>
+                
+                <h2 class="text-2xl font-bold mb-1 relative z-10 text-gray-900 dark:text-white">Exclusive Group</h2>
+                <p class="text-xs text-brand-purple dark:text-[#C084FC] mb-8 relative z-10 font-medium">Instagram Broadcast Channel</p>
+
+                <div class="space-y-4 text-left text-sm text-gray-600 dark:text-gray-300 relative z-10 mb-8">
+                    <div class="flex items-start gap-3">
+                        <i class="ph ph-chat-teardrop-text text-[#A855F7] text-lg mt-0.5 shrink-0"></i>
+                        <p class="leading-tight">Real-time updates, behind the scenes, Q&As and more.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="ph ph-video-camera text-[#A855F7] text-lg mt-0.5 shrink-0"></i>
+                        <p class="leading-tight">Community only videos and content.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="ph ph-link text-[#A855F7] text-lg mt-0.5 shrink-0"></i>
+                        <p class="leading-tight">Direct links to my favorite fashion & beauty finds.</p>
+                    </div>
+                </div>
+
+                <button class="group/btn w-full bg-[#A855F7] hover:bg-[#9333EA] text-white font-bold py-4 rounded-xl flex justify-center items-center gap-2 transition-all duration-300 relative z-10 shadow-[0_10px_20px_-10px_rgba(168,85,247,0.8)] hover:shadow-glow-purple">
+                    Join the group chat <i class="ph-fill ph-paper-plane-tilt transition-transform duration-300 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1"></i>
+                </button>
+            </div>
+
+            <!-- Card 10: Services (Order 8 on Mobile) -->
+            <div class="bento-card p-6 fade-in-up order-8 lg:order-none" style="animation-delay: 0.3s;">
+                <p class="text-xs text-blue-500 dark:text-blue-400 font-medium mb-1">Products & Services</p>
+                <h2 class="text-2xl font-bold mb-3 text-gray-900 dark:text-white">Collaboration</h2>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">Below are the primary ways we can partner. Open to discussing custom campaign structures that fit your brand goals.</p>
+                
+                <div class="space-y-2.5">
+                    <a href="#" onclick="openModal('Brand Endorsement'); return false;" class="flex justify-between items-center p-4 bg-gray-50 dark:bg-inputBg hover:bg-gray-100 dark:hover:bg-[#2A2A2D] border border-transparent dark:border-white/5 rounded-xl transition-all duration-300 group">
+                        <div class="flex items-center gap-3 text-sm font-semibold text-gray-800 dark:text-gray-200">
+                            <i class="ph ph-megaphone text-gray-400 text-lg group-hover:text-brand-purple transition-colors"></i> Brand Endorsement
+                        </div>
+                        <i class="ph ph-caret-right text-gray-400 dark:text-gray-600 group-hover:text-brand-purple dark:group-hover:text-white transition-colors group-hover:translate-x-1"></i>
+                    </a>
+                    <a href="#" onclick="openModal('Sponsored Content'); return false;" class="flex justify-between items-center p-4 bg-gray-50 dark:bg-inputBg hover:bg-gray-100 dark:hover:bg-[#2A2A2D] border border-transparent dark:border-white/5 rounded-xl transition-all duration-300 group">
+                        <div class="flex items-center gap-3 text-sm font-semibold text-gray-800 dark:text-gray-200">
+                            <i class="ph ph-video-camera text-gray-400 text-lg group-hover:text-brand-purple transition-colors"></i> Sponsored Content
+                        </div>
+                        <i class="ph ph-caret-right text-gray-400 dark:text-gray-600 group-hover:text-brand-purple dark:group-hover:text-white transition-colors group-hover:translate-x-1"></i>
+                    </a>
+                    <a href="#" onclick="openModal('Product Reviews'); return false;" class="flex justify-between items-center p-4 bg-gray-50 dark:bg-inputBg hover:bg-gray-100 dark:hover:bg-[#2A2A2D] border border-transparent dark:border-white/5 rounded-xl transition-all duration-300 group">
+                        <div class="flex items-center gap-3 text-sm font-semibold text-gray-800 dark:text-gray-200">
+                            <i class="ph ph-star text-gray-400 text-lg group-hover:text-brand-purple transition-colors"></i> Product Reviews
+                        </div>
+                        <i class="ph ph-caret-right text-gray-400 dark:text-gray-600 group-hover:text-brand-purple dark:group-hover:text-white transition-colors group-hover:translate-x-1"></i>
+                    </a>
+                    <a href="#" onclick="openModal('Event Attendance'); return false;" class="flex justify-between items-center p-4 bg-gray-50 dark:bg-inputBg hover:bg-gray-100 dark:hover:bg-[#2A2A2D] border border-transparent dark:border-white/5 rounded-xl transition-all duration-300 group">
+                        <div class="flex items-center gap-3 text-sm font-semibold text-gray-800 dark:text-gray-200">
+                            <i class="ph ph-ticket text-gray-400 text-lg group-hover:text-brand-purple transition-colors"></i> Event Attendance
+                        </div>
+                        <i class="ph ph-caret-right text-gray-400 dark:text-gray-600 group-hover:text-brand-purple dark:group-hover:text-white transition-colors group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 11: Contact Form (Order 9 on Mobile) -->
+            <div class="bento-card p-6 fade-in-up order-9 lg:order-none" style="animation-delay: 0.4s;">
+                <p class="text-xs text-green-600 dark:text-green-400 font-medium mb-1">Available for new projects</p>
+                <h2 class="text-2xl font-bold mb-3 text-gray-900 dark:text-white">Get in Touch</h2>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">Looking to promote a product or company on my next video? Contact my management below.</p>
+
+                <form onsubmit="event.preventDefault(); alert('Message sent successfully!');" class="space-y-3">
+                    <div class="relative">
+                        <i class="ph ph-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500"></i>
+                        <input type="text" placeholder="Name" required class="premium-input w-full bg-gray-50 dark:bg-inputBg border border-gray-200 dark:border-transparent rounded-xl py-3 pl-10 pr-4 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500">
+                    </div>
+                    <div class="relative">
+                        <i class="ph ph-envelope-simple absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500"></i>
+                        <input type="email" placeholder="E-Mail" required class="premium-input w-full bg-gray-50 dark:bg-inputBg border border-gray-200 dark:border-transparent rounded-xl py-3 pl-10 pr-4 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500">
+                    </div>
+                    
+                    <textarea placeholder="Provide as much details about your project here..." required rows="5" class="premium-input w-full bg-gray-50 dark:bg-inputBg border border-gray-200 dark:border-transparent rounded-xl p-4 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 resize-none"></textarea>
+
+                    <div class="pt-4 border-t border-black/5 dark:border-white/10 mt-2">
+                        <button type="submit" class="w-full flex justify-between items-center text-blue-500 dark:text-blue-400 hover:text-blue-600 dark:hover:text-blue-300 font-semibold text-sm transition-colors group">
+                            <span>Send your message</span>
+                            <i class="ph-fill ph-paper-plane-right group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300"></i>
+                        </button>
+                        <p class="text-[9px] text-gray-500 dark:text-gray-600 text-center mt-4 leading-tight px-4">
+                            By clicking on the button I agree to use the above information for feedback.
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Collaboration Modal Popup (NEW) -->
+    <div id="collab-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <!-- Backdrop Blur -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal()"></div>
+        
+        <!-- Premium Modal Content -->
+        <div id="collab-modal-content" class="bg-white dark:bg-[#161618] border border-gray-200 dark:border-white/10 rounded-[2rem] shadow-glass-dark w-11/12 max-w-md relative z-10 p-8 transform scale-95 transition-transform duration-300">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center bg-gray-100 dark:bg-[#212124] rounded-full text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">
+                <i class="ph ph-x text-sm font-bold"></i>
+            </button>
+            
+            <span class="text-brand-purple font-bold tracking-widest uppercase text-[10px] mb-2 block">Quick Request</span>
+            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Book a Service</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">Let's discuss how we can elevate your brand together.</p>
+            
+            <form onsubmit="sendToWhatsApp(event)" class="space-y-4">
+                <!-- Name -->
+                <div class="relative">
+                    <i class="ph ph-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500"></i>
+                    <input id="collab-name" type="text" placeholder="Your Name" required class="premium-input w-full bg-gray-50 dark:bg-inputBg border border-gray-200 dark:border-transparent rounded-xl py-3.5 pl-10 pr-4 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500">
+                </div>
+                
+                <!-- Brand Name (NEW) -->
+                <div class="relative">
+                    <i class="ph ph-briefcase absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500"></i>
+                    <input id="collab-brand" type="text" placeholder="Brand / Company Name" required class="premium-input w-full bg-gray-50 dark:bg-inputBg border border-gray-200 dark:border-transparent rounded-xl py-3.5 pl-10 pr-4 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500">
+                </div>
+                
+                <!-- Service Auto-Select -->
+                <div class="relative">
+                    <select id="collab-service-select" class="premium-input w-full bg-gray-50 dark:bg-inputBg border border-gray-200 dark:border-transparent rounded-xl py-3.5 px-4 text-sm text-gray-900 dark:text-white appearance-none cursor-pointer shadow-inner">
+                        <option value="Brand Endorsement">Brand Endorsement</option>
+                        <option value="Sponsored Content">Sponsored Content</option>
+                        <option value="Product Reviews">Product Reviews</option>
+                        <option value="Event Attendance">Event Attendance</option>
+                    </select>
+                    <i class="ph ph-caret-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                </div>
+                
+                <!-- Message -->
+                <textarea id="collab-message" placeholder="Tell me about your brand & needs..." required rows="4" class="premium-input w-full bg-gray-50 dark:bg-inputBg border border-gray-200 dark:border-transparent rounded-xl p-4 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 resize-none"></textarea>
+
+                <button type="submit" class="w-full bg-[#A855F7] hover:bg-[#9333EA] text-white font-bold py-4 rounded-xl flex justify-center items-center gap-2 transition-all duration-300 shadow-[0_10px_20px_-10px_rgba(168,85,247,0.8)] hover:shadow-glow-purple group mt-2">
+                    Submit Request <i class="ph-fill ph-paper-plane-tilt transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/6289682218029?text=Halo%20Manager%20Shindy%20Fioerla,%20saya%20ingin%20berdiskusi%20mengenai%20kerja%20sama%20campaign." target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center shadow-[0_10px_30px_rgba(37,211,102,0.3)] hover:scale-110 hover:shadow-[0_15px_40px_rgba(37,211,102,0.5)] transition-all duration-300 group">
+        <i class="ph-fill ph-whatsapp-logo text-3xl md:text-4xl"></i>
+    </a>
+
+    <!-- Scripts for Polish Interactions & FAQ -->
+    <script>
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + "%";
+        });
+
+        // Theme Toggle with Smooth Transition
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            
+            const ball = document.getElementById('theme-toggle-ball');
+            const icon = document.getElementById('theme-toggle-icon');
+            
+            if (isDark) {
+                ball.style.transform = 'translateX(0)';
+                icon.classList.remove('ph-sun');
+                icon.classList.add('ph-moon');
+            } else {
+                ball.style.transform = 'translateX(32px)';
+                icon.classList.remove('ph-moon');
+                icon.classList.add('ph-sun');
+            }
+        }
+
+        // Toggle Brand Partnerships Interactive Function
+        function togglePartnerships() {
+            const list = document.getElementById('partnership-list');
+            const stack = document.getElementById('partnership-stack');
+            const caret = document.getElementById('partnership-caret');
+
+            if (list.classList.contains('hidden')) {
+                // To Expand
+                list.classList.remove('hidden');
+                
+                // Trigger reflow
+                void list.offsetWidth;
+                
+                list.classList.remove('opacity-0', '-translate-y-4');
+                list.classList.add('opacity-100', 'translate-y-0');
+                
+                // Hide stack effect
+                stack.classList.add('opacity-0');
+                
+                // Rotate caret
+                caret.classList.remove('ph-caret-right');
+                caret.classList.add('ph-caret-up');
+            } else {
+                // To Collapse
+                list.classList.remove('opacity-100', 'translate-y-0');
+                list.classList.add('opacity-0', '-translate-y-4');
+                
+                // Show stack effect
+                stack.classList.remove('opacity-0');
+                
+                // Rotate caret
+                caret.classList.remove('ph-caret-up');
+                caret.classList.add('ph-caret-right');
+                
+                setTimeout(() => {
+                    list.classList.add('hidden');
+                }, 500); // Wait for transition
+            }
+        }
+
+        // Toggle FAQ Interactive Function
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+            
+            if (answer.classList.contains('hidden')) {
+                // To expand
+                answer.classList.remove('hidden');
+                // Trigger reflow to restart animation correctly
+                void answer.offsetWidth;
+                
+                answer.classList.remove('opacity-0', '-translate-y-2');
+                answer.classList.add('opacity-100', 'translate-y-0');
+                icon.classList.add('rotate-180');
+            } else {
+                // To collapse
+                answer.classList.remove('opacity-100', 'translate-y-0');
+                answer.classList.add('opacity-0', '-translate-y-2');
+                icon.classList.remove('rotate-180');
+                
+                // Wait for the transition to finish before adding display: none
+                setTimeout(() => {
+                    answer.classList.add('hidden');
+                }, 300); // Matches the duration-300 class
+            }
+        }
+
+        // Modal Functions for Collaboration Services
+        function openModal(serviceName) {
+            const modal = document.getElementById('collab-modal');
+            const content = document.getElementById('collab-modal-content');
+            const select = document.getElementById('collab-service-select');
+            
+            // Auto-select the dropdown value based on the clicked item
+            select.value = serviceName;
+            
+            // Show modal
+            modal.classList.remove('hidden');
+            
+            // Trigger reflow for animation
+            void modal.offsetWidth;
+            
+            // Start animation
+            modal.classList.remove('opacity-0');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('collab-modal');
+            const content = document.getElementById('collab-modal-content');
+            
+            // Revert animation
+            modal.classList.add('opacity-0');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            
+            // Hide after animation finishes
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Send Form Data to WhatsApp
+        function sendToWhatsApp(event) {
+            event.preventDefault(); // Mencegah reload halaman
+            
+            // Mengambil nilai dari form
+            const name = document.getElementById('collab-name').value;
+            const brand = document.getElementById('collab-brand').value;
+            const service = document.getElementById('collab-service-select').value;
+            const message = document.getElementById('collab-message').value;
+            
+            // Nomor WhatsApp tujuan
+            const phoneNumber = "6289682218029";
+            
+            // Format pesan WhatsApp
+            const textMessage = `Halo Manager Shindy Fioerla,\n\nPerkenalkan saya *${name}* dari brand *${brand}*.\nSaya tertarik untuk bekerja sama dalam bentuk *${service}*.\n\nDetail Kebutuhan/Pesan:\n${message}`;
+            
+            // Mengubah format teks menjadi format URL yang valid
+            const encodedText = encodeURIComponent(textMessage);
+            const waUrl = `https://wa.me/${phoneNumber}?text=${encodedText}`;
+            
+            // Membuka tab WhatsApp baru
+            window.open(waUrl, '_blank');
+            
+            // Menutup modal setelah berhasil dikirim
+            closeModal();
+            
+            // Reset form jika dibutuhkan
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
